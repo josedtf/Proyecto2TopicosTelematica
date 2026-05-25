@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package monitor;
+
+service MonitorService {
+
+  rpc Ping(Empty) returns (Pong);
+
+  rpc GetMetrics(Empty) returns (Metrics);
+
+  rpc Register(RegisterRequest) returns (Status);
+
+  rpc Deregister(RegisterRequest) returns (Status);
+}
+
+message Empty {}
+
+message Pong {
+  string message = 1;
+}
+
+message Metrics {
+  float cpu_load = 1;
+}
+
+message RegisterRequest {
+  string instance_id = 1;
+  string ip = 2;
+  int32 port = 3;
+}
+
+message Status {
+  bool success = 1;
+}
