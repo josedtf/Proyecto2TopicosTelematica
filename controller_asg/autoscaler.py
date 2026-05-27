@@ -1,10 +1,12 @@
 import time
 
+from controller_asg.launcher import create_instance, destroy_instance
+
 
 MIN_INSTANCES = 2
 MAX_INSTANCES = 5
 
-SCALE_UP_THRESHOLD = 70
+SCALE_UP_THRESHOLD = 75
 SCALE_DOWN_THRESHOLD = 25
 
 
@@ -25,6 +27,18 @@ def calculate_average_load(instances):
 def autoscaling_loop(instances):
 
     while True:
+        
+        current_instances = len(instances)
+
+        while current_instances < MIN_INSTANCES:
+
+            print("[BOOTSTRAP] Creando instancia mínima")
+
+            create_instance()
+
+            time.sleep(3)
+
+            current_instances = len(instances)
 
         avg_load = calculate_average_load(instances)
 
@@ -39,6 +53,8 @@ def autoscaling_loop(instances):
             if current_instances < MAX_INSTANCES:
 
                 print("[SCALE UP] Crear nueva instancia")
+                
+                create_instance()
 
             else:
 
@@ -49,6 +65,8 @@ def autoscaling_loop(instances):
             if current_instances > MIN_INSTANCES:
 
                 print("[SCALE DOWN] Destruir instancia")
+                
+                destroy_instance()
 
             else:
 

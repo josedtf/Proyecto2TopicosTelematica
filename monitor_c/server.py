@@ -13,7 +13,9 @@ sys.path.append(os.path.abspath("../generated"))
 from generated import monitor_pb2
 from generated import monitor_pb2_grpc
 
-PORT = 50051
+import random
+
+PORT = random.randint(50051, 60000)
 
 
 current_load = 10
@@ -98,7 +100,15 @@ def serve():
         daemon=True
     ).start()
 
-    server.wait_for_termination()
+    try:
+
+        server.wait_for_termination()
+
+    except KeyboardInterrupt:
+
+        print(f"\n[MonitorC CLOSED] [{INSTANCE_ID}]")
+
+        server.stop(0)
 
 
 if __name__ == "__main__":
