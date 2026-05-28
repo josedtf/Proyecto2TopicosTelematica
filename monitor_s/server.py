@@ -4,6 +4,7 @@ import time
 import threading
 import sys
 import os
+from monitor_s.web_server import run_web_server
 
 sys.path.append(os.path.abspath("../generated"))
 
@@ -108,6 +109,14 @@ def serve():
 
     print("MonitorS corriendo en puerto 50052")
 
+    # Iniciar el servidor web (Dashboard)
+    threading.Thread(
+        target=run_web_server,
+        args=(registered_instances,),
+        daemon=True
+    ).start()
+    print("Dashboard Web corriendo en http://localhost:8080")
+    
     threading.Thread(
         target=monitor_instances,
         daemon=True
