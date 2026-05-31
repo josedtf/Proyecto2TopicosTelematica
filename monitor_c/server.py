@@ -50,15 +50,14 @@ class MonitorService(monitor_pb2_grpc.MonitorServiceServicer):
 
 
 def register_to_monitor_s():
-
+    # Lee la IP del servidor desde el sistema operativo
+    monitor_s_ip = os.environ.get("MONITOR_S_IP", "localhost")
+    target_address = f"{monitor_s_ip}:50052"
+    
     while True:
-
         try:
-
-            channel = grpc.insecure_channel('localhost:50052')
-
+            channel = grpc.insecure_channel(target_address)
             stub = monitor_pb2_grpc.MonitorServiceStub(channel)
-
             response = stub.Register(
                 monitor_pb2.RegisterRequest(
                     instance_id=INSTANCE_ID,
@@ -66,15 +65,10 @@ def register_to_monitor_s():
                     port=PORT
                 )
             )
-
-            print("[REGISTERED TO MonitorS]")
-
+            print(f"[REGISTERED TO MonitorS at {target_address}]")
             break
-
         except Exception as e:
-
             print("No se pudo registrar:", e)
-
             time.sleep(5)
 
 
